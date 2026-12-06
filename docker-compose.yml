@@ -1,10 +1,11 @@
-# docker compose up -d --build, then open http://<host>:8000.
+# docker compose pull && docker compose up -d, then open http://<host>:8000.
+# The image is published from main on every merge; `up -d --build` builds from this checkout instead.
 # Settings come from .env (copy .env.example); the defaults below apply when it is absent.
 
 services:
   slopfi:
     build: .
-    image: slopfi:latest
+    image: ghcr.io/rexeh/slopfi:latest
     container_name: slopfi
     restart: unless-stopped
     # Run as the owner of the data folder so the database and exports stay editable on the host.

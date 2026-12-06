@@ -97,8 +97,11 @@ only the code, so rebuilding or deleting the container loses nothing.
 ```bash
 cp .env.example .env              # choose the data folder, user, address and port
 mkdir -p ./docker-data            # or whatever SLOPFI_DATA_DIR says; create it first so it is owned by you
-docker compose up -d --build      # http://<host>:8000
+docker compose pull && docker compose up -d   # http://<host>:8000
 ```
+
+The image (`ghcr.io/rexeh/slopfi:latest`) is rebuilt and published each time `main` passes its tests.
+`docker compose up -d --build` builds it from your checkout instead.
 
 | `.env` setting | Default | What it does |
 |---|---|---|

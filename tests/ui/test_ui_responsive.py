@@ -39,6 +39,23 @@ def test_phone_setup_menu_opens_and_closes_on_outside_click(page):
     expect(page).to_have_url("/settings")
 
 
+@pytest.mark.parametrize("width", [360, 375])
+def test_phone_import_and_setup_are_in_view_without_scrolling(page, width):
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto("/")
+    for sel in ('nav[aria-label="Main"] .nav-import a', "#nav-setup > summary"):
+        box = page.locator(sel).bounding_box()            # click() would scroll it into view, a user can't
+        assert box and 0 <= box["x"] and box["x"] + box["width"] <= width, f"{sel} is off-screen at {width}px"
+    page.get_by_role("link", name="Import statements").click()
+    expect(page).to_have_url("/statements")
+
+
+def test_import_link_is_phone_only(page):
+    page.set_viewport_size(TABLET)
+    page.goto("/")
+    expect(page.locator(".nav-import")).to_be_hidden()
+
+
 def test_rename_a_person_inline(page):
     page.goto("/settings")
     rename = page.get_by_role("button", name="Rename Sam")

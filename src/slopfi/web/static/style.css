@@ -137,6 +137,8 @@ a, button, input, select, textarea, summary, .btn, tr, .panel, .card { transitio
 .nav-label { flex: 1; min-width: 0; }
 .nav-group .count { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-warning); }
 .nav-setup a { color: var(--color-ink-2); font-weight: var(--weight-regular); }
+.nav-scroll { display: contents; }
+.nav-import { display: none; }
 .nav-setup > summary { display: none; list-style: none; }
 .nav-setup > summary::-webkit-details-marker { display: none; }
 .nav-setup > .menu-list { display: contents; }
@@ -455,8 +457,11 @@ dialog[open]::backdrop { animation: fade-in var(--duration-slow) var(--ease-ente
   body, html[data-sidebar="rail"] body { grid-template-columns: minmax(0, 1fr); }   /* 1fr would grow to the widest child */
   .sidebar { height: 48px; flex-direction: row; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); box-shadow: var(--shadow-1); }
   .brand { flex: none; flex-direction: row; }
-  .sidebar nav { flex: 1; flex-direction: row; align-items: center; gap: var(--space-1); min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
-  .sidebar nav::-webkit-scrollbar { display: none; }
+  .sidebar nav { flex: 1; flex-direction: row; align-items: center; gap: var(--space-1); min-width: 0; }
+  /* only the page links scroll; Import and Setup stay pinned on the right, always in view */
+  .nav-scroll { display: flex; flex: 1; align-items: center; gap: var(--space-1); min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-import { display: flex; }
   .nav-group { flex-direction: row; gap: var(--space-1); flex: none; }
   .nav-group h2 { display: none; }
   .nav-group a::after { display: none !important; }

@@ -33,6 +33,7 @@
     <button class="rail-toggle" type="button" data-toggle-sidebar aria-expanded="true" aria-controls="sidebar">{{ icon('chevrons-left', title='Collapse sidebar') }}</button>
   </div>
   <nav aria-label="Main">
+    <div class="nav-scroll">
     {% for heading, items in groups %}
     <div class="nav-group">
       <h2>{{ heading }}</h2>
@@ -44,6 +45,9 @@
       {% endfor %}
     </div>
     {% endfor %}
+    </div>
+    {# phone only: pinned beside Setup, outside the scrolling strip, because phones are a main upload route #}
+    <div class="nav-group nav-import"><a href="/statements" data-label="Import statements">{{ icon('upload') }}<span class="nav-label">Import statements</span></a></div>
     <details class="nav-group nav-setup menu" id="nav-setup" open>
       <summary data-label="Setup">{{ icon('settings') }}<span class="nav-label">Setup</span>{{ icon('chevron-down', small=True) }}</summary>
       <div class="menu-list">
